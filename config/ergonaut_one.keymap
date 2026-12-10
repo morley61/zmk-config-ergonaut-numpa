@@ -28,47 +28,47 @@
     keymap {
         compatible = "zmk,keymap";
 
+        /* Layer 0 (DEF): 基本テンキー（全21キー有効） */
         default_layer {
-            // QWERTY / Windows Japanese IME:
-            // Tap GRAVE for 半角/全角 (IME toggle); hold for Left Ctrl.
-            // Tap SPACE for conversion; hold for Left Shift.
-            display-name = "MAIN";
+            display-name = "NUM";
             bindings = <
-                &mt LGUI RBKT     &kp Q   &kp W   &kp E         &kp R             &kp T         &kp Y         &kp U            &kp I         &kp O     &kp P      &kp LBKT       
-                &mt LCTRL GRAVE   &kp A   &kp S   &kp D         &kp F             &kp G         &kp H         &kp J            &kp K         &kp L     &kp SEMI   &mt RCTRL SQT
-                &mt LALT MINUS    &kp Z   &kp X   &kp C         &kp V             &kp B         &kp N         &kp M            &kp COMMA     &kp DOT   &kp FSLH   &mt RALT BSLH
-                                                  &lt RSE TAB   &mt LSHFT SPACE   &lt LWR RET   &lt LWR ESC   &mt RSHFT BSPC   &lt RSE DEL
-            >;
-        };
-        // Hold a LOWER thumb key for symbols, numbers, and F-keys.
-        lower_layer {
-            display-name = "SYM";
-            bindings = <
-                &mt LGUI F1      &kp F2     &kp F3   &kp F4        &kp F5     &kp F6      &kp F7      &kp F8     &kp F9        &kp F10    &kp F11    &kp F12           
-                &mt LCTRL PLUS   &kp EXCL   &kp AT   &kp HASH      &kp DLLR   &kp PRCNT   &kp CARET   &kp AMPS   &kp STAR      &kp LPAR   &kp RPAR   &mt RCTRL MINUS
-                &mt LALT EQUAL   &kp N1     &kp N2   &kp N3        &kp N4     &kp N5      &kp N6      &kp N7     &kp N8        &kp N9     &kp N0     &kp RALT
-                                                     &trans        &trans     &trans      &trans      &trans     &trans
+                &kp ESC     &kp KP_N7   &kp KP_N8   &kp KP_N9   &kp KP_MINUS   &kp BSPC
+                &kp TAB     &kp KP_N4   &kp KP_N5   &kp KP_N6   &kp KP_PLUS    &kp KP_MULTIPLY
+                &kp LSHFT   &kp KP_N1   &kp KP_N2   &kp KP_N3   &kp KP_ENTER   &kp KP_DIVIDE
+                                        &mo LWR     &kp KP_N0   &mo RSE
             >;
         };
 
-        // Hold a RAISE thumb key for numpad, navigation, and editing.
-        raise_layer {
-            display-name = "NUM";
+        /* Layer 1 (LWR): 緑キー長押し（白13キー＋緑1キー） */
+        lower_layer {
+            display-name = "NAV";
             bindings = <
-                &mt LGUI KP_NUM   &kp KP_SLASH      &kp KP_N7   &kp KP_N8   &kp KP_N9   &kp KP_MINUS   &kp C_VOL_UP   &kp HOME   &kp PSCRN   &kp PG_UP   &kp SLCK          &kp CLCK
-                &mt LCTRL EQUAL   &kp KP_MULTIPLY   &kp KP_N4   &kp KP_N5   &kp KP_N6   &kp KP_PLUS    &kp C_MUTE     &kp LEFT   &kp UP      &kp RIGHT   &kp INS           &mt RCTRL  K_APP
-                &kp LALT          &kp KP_N0         &kp KP_N1   &kp KP_N2   &kp KP_N3   &kp KP_DOT     &kp C_VOL_DN   &kp END    &kp DOWN    &kp PG_DN   &kp PAUSE_BREAK   &kp RALT
-                                                                &trans      &trans      &trans         &trans         &trans     &trans
+                &none       &none       &kp UP      &kp PG_UP   &kp DEL        &none
+                &kp HOME    &kp LEFT    &kp DOWN    &kp RIGHT   &kp END        &none
+                &kp LCTRL   &kp LC(Z)   &kp LC(X)   &kp LC(C)   &kp LC(V)      &none
+                                        &trans      &none       &trans
             >;
         };
-        // LOWER + RAISE activates Bluetooth / bootloader adjustment layer.
+
+        /* Layer 2 (RSE): 紺キー長押し（白7キー＋紺1キー） */
+        raise_layer {
+            display-name = "FN";
+            bindings = <
+                &none       &none       &kp F7      &kp F8      &kp F9         &none
+                &none       &none       &kp F4      &kp F5      &kp F6         &none
+                &none       &none       &kp F1      &kp F2      &kp F3         &none
+                                        &trans      &none       &trans
+            >;
+        };
+
+        /* Layer 3 (ADJ): 緑＋紺キー同時長押し（白8キー＋青緑2キー） */
         adjust_layer {
             display-name = "ADJ";
             bindings = <
-                &bootloader   &studio_unlock &none          &none          &none          &none          &none          &none          &none          &none          &studio_unlock &bootloader
-                &bt BT_CLR    &bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_SEL 4   &bt BT_SEL 4   &bt BT_SEL 3   &bt BT_SEL 2   &bt BT_SEL 1   &bt BT_SEL 0   &bt BT_CLR
-                &sys_reset    &none          &none          &none          &none          &none          &none          &none          &none          &none          &none          &sys_reset
-                                                            &trans         &none          &trans         &none          &trans         &trans
+                &none          &none          &none          &none          &none          &bt BT_CLR
+                &bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_SEL 4   &studio_unlock
+                &none          &none          &none          &none          &none          &bootloader
+                                              &trans         &none          &trans
             >;
         };
     };
