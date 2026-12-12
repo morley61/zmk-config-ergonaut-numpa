@@ -29,9 +29,9 @@
         default_layer {
             display-name = "NUM";
             bindings = <
-&kp KP_NUM        &kp KP_SLASH               &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp KP_MINUS
-&kp KP_EQUAL      &kp KP_MULTIPLY            &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp KP_PLUS
-&kp KP_COMMA      &kp KP_NUMBER_0            &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp KP_DOT
+&kp KP_NUM        &kp SLASH                  &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp KP_MINUS
+&kp EQUAL         &kp ASTERISK               &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp KP_PLUS
+&kp COMMA         &kp KP_NUMBER_0            &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp KP_DOT
 &lt LWR KP_ENTER  &mt RIGHT_SHIFT BACKSPACE  &lt RSE DEL
             >;
         };
