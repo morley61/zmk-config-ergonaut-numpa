@@ -1,14 +1,21 @@
 manifest:
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com
+    - name: ergonautkb
+      url-base: https://github.com
+    - name: caksoylar
+      url-base: https://github.com
   projects:
     - name: zmk
-      url: https://github.com
+      remote: zmkfirmware
       revision: main
       import: app/west.yml
     - name: ergonautkb-zmk-module
-      url: https://github.com
+      remote: ergonautkb
       revision: main
     - name: zmk-rgbled-widget
-      url: https://github.com
+      remote: caksoylar
       revision: main
   self:
     path: config
