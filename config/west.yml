@@ -1,16 +1,16 @@
 manifest:
   remotes:
     - name: zmkfirmware
-      url-base: https://github.com/zmkfirmware
-    - name: ergonautkb
-      url-base: https://github.com/ergonautkb
+      url-base: https://github.com
+    - name: caksoylar
+      url-base: https://github.com/caksoylar
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: main
+      revision: main # ← 元のファイルに書かれているバージョン（main や v0.3 など）をそのまま残す
       import: app/west.yml
-    - name: ergonautkb-zmk-module
-      remote: ergonautkb
-      revision: main
+    - name: zmk-rgbled-widget
+      remote: caksoylar
+      revision: main # ← 上の zmk の revision と同じ値にする（v0.3 なら v0.3 にする）
   self:
     path: config
