@@ -1,11 +1,11 @@
 manifest:
   remotes:
     - name: zmkfirmware
-      url-base: https://github.com
+      url-base: https://github.com/zmkfirmware
     - name: ergonautkb
-      url-base: https://github.com
+      url-base: https://github.com/ergonautkb
     - name: caksoylar
-      url-base: https://github.com
+      url-base: https://github.com/caksoylar
   projects:
     - name: zmk
       remote: zmkfirmware
