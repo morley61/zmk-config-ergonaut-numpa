@@ -1,16 +1,25 @@
 manifest:
   remotes:
-    - name: zmkfirmware
-      url-base: https://github.com
-    - name: caksoylar
-      url-base: https://github.com/caksoylar
-  projects:
+    # ↓ もともと書かれていた remote（zmk や ergonautkb など）はそのまま残す！
     - name: zmk
-      remote: zmkfirmware
-      revision: main # ← 元のファイルに書かれているバージョン（main や v0.3 など）をそのまま残す
+      url-base: https://github.com
+    - name: ergonautkb
+      url-base: https://github.com
+    # ↓ この2行だけを追加する
+    - name: caksoylar
+      url-base: https://github.com
+  projects:
+    # ↓ もともと書かれていた zmk と ergonaut_one の項目はそのまま残す！
+    - name: zmk
+      remote: zmk
+      revision: main
       import: app/west.yml
+    - name: ergonautkb-zmk-module
+      remote: ergonautkb
+      revision: main
+    # ↓ この3行だけを追加する
     - name: zmk-rgbled-widget
       remote: caksoylar
-      revision: main # ← 上の zmk の revision と同じ値にする（v0.3 なら v0.3 にする）
+      revision: main
   self:
     path: config
